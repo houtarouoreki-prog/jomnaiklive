@@ -1,0 +1,17 @@
+[Unit]
+Description=JomNaikLive journey planner API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/jomnaiklive
+EnvironmentFile=/srv/jomnaiklive/.env
+Environment=HOST=127.0.0.1
+ExecStart=/usr/bin/npm run planner
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target

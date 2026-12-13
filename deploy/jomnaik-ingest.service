@@ -1,0 +1,17 @@
+[Unit]
+Description=JomNaikLive GTFS ingestion worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/jomnaiklive
+EnvironmentFile=/srv/jomnaiklive/.env
+ExecStart=/usr/bin/npm run ingest:worker
+Restart=on-failure
+RestartSec=15
+# One worker only; the process also holds server/data/ingest-worker.lock.
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target

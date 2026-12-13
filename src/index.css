@@ -1,0 +1,551 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Colour system — "Midnight Indigo"
+ *
+ * One accent hue (indigo) carries the brand, navigation and primary actions.
+ * Emerald is reserved for live/liveness only, amber for delays and rose for
+ * disruption, so a colour always means the same thing on every screen.
+ * Utility names from the previous theme (green/mint) are kept as aliases and
+ * resolve to the brand palette.
+ */
+:root {
+  --surface: #ffffff;
+  --surface-2: #f5f6fb;
+  --surface-3: #eaebf5;
+  --ink: #14162b;
+  --muted: #5d6180;
+  --line: #e5e6f1;
+  --line-strong: #d0d2e3;
+
+  --brand: #5b4be1;
+  --brand-600: #4a3bd0;
+  --brand-ink: #3f31bf;
+  --brand-soft: #ece9ff;
+
+  --live: #0f9d76;
+  --live-ink: #0a7a5b;
+  --live-soft: #e0f7ee;
+
+  --navy: #101226;
+  --navy-900: #080915;
+  --navy-700: #1b1f3c;
+  --navy-600: #272c4e;
+
+  --amber: #ee9b2f;
+  --amber-ink: #8a5a10;
+  --red: #d94a63;
+  --blue: #3978b8;
+
+  --shadow-card:
+    0 1px 2px rgba(20, 22, 43, 0.04), 0 16px 36px -30px rgba(20, 22, 43, 0.45);
+  --shadow-float: 0 20px 48px -24px rgba(20, 22, 43, 0.42);
+
+  --map-bg: #e9eaf3;
+  --map-casing: #ffffff;
+}
+
+.dark {
+  --surface: #171a2c;
+  --surface-2: #0d0f1e;
+  --surface-3: #232840;
+  --ink: #eef0fb;
+  --muted: #9ca1c0;
+  --line: #2b3049;
+  --line-strong: #3a4062;
+
+  --brand: #6b5cf2;
+  --brand-600: #5b4be1;
+  --brand-ink: #b1a7ff;
+  --brand-soft: #262247;
+
+  --live: #2fcf9e;
+  --live-ink: #6ee7b7;
+  --live-soft: #123a30;
+
+  --amber: #f0a94e;
+  --amber-ink: #f0b45e;
+  --red: #f0748a;
+
+  --shadow-card:
+    0 1px 2px rgba(0, 0, 0, 0.24), 0 18px 44px -30px rgba(0, 0, 0, 0.85);
+  --shadow-float: 0 22px 56px -24px rgba(0, 0, 0, 0.8);
+
+  --map-bg: #0b0d1a;
+  --map-casing: #0d0f1e;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-brand: var(--brand);
+  --color-brand-600: var(--brand-600);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  /* Constant light accent for text/icons on the dark navy sidebar. */
+  --color-brand-bright: #a99fff;
+
+  /* Legacy aliases — same accent, same meaning. */
+  --color-green: var(--brand-ink);
+  --color-green-600: var(--brand-600);
+  --color-green-700: var(--brand-ink);
+  --color-mint: var(--brand-soft);
+  --color-mint-200: color-mix(in srgb, var(--brand) 26%, var(--surface));
+
+  --color-live: var(--live);
+  --color-live-ink: var(--live-ink);
+  --color-live-soft: var(--live-soft);
+
+  --color-navy: var(--navy);
+  --color-navy-900: var(--navy-900);
+  --color-navy-700: var(--navy-700);
+  --color-navy-600: var(--navy-600);
+
+  --color-offwhite: var(--surface-2);
+  --color-amber: var(--amber);
+  --color-amber-ink: var(--amber-ink);
+  --color-red: var(--red);
+  --color-blue: var(--blue);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-surface-2 text-ink font-sans;
+    font-feature-settings: "ss01" 1;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--brand-ink);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  .surface-card {
+    @apply rounded-2xl border border-line bg-surface;
+    box-shadow: var(--shadow-card);
+  }
+  .surface-card-hover {
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+  .surface-card-hover:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-float);
+    transform: translateY(-1px);
+  }
+  .glass {
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    backdrop-filter: blur(14px) saturate(1.15);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  }
+  .skip-link {
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    z-index: 2000;
+    transform: translateY(-160%);
+    border-radius: 10px;
+    background: var(--brand);
+    color: #fff;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 160ms ease;
+  }
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+  .eyebrow {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brand-ink);
+  }
+  .dark .eyebrow {
+    color: var(--brand-ink);
+  }
+  .page-title {
+    margin-top: 4px;
+    font-size: clamp(26px, 3.2vw, 34px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .page-lede {
+    margin-top: 8px;
+    max-width: 62ch;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  @media (min-width: 640px) {
+    .page-header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 650;
+    color: var(--ink);
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+  .chip:hover {
+    border-color: var(--line-strong);
+  }
+  .chip-active {
+    border-color: color-mix(in srgb, var(--brand) 45%, transparent);
+    background: var(--brand-soft);
+    color: var(--brand-ink);
+  }
+  .dark .chip-active {
+    color: var(--brand-ink);
+  }
+  .stat-tile {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-2);
+    padding: 10px 12px;
+  }
+  .pressable {
+    transition:
+      transform 120ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      color 160ms ease;
+  }
+  .pressable:active {
+    transform: scale(0.985);
+  }
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+}
+
+/* ————— MapLibre integration ————— */
+.maplibregl-map {
+  font-family: inherit;
+  background: var(--map-bg);
+  z-index: 0;
+}
+.dark .maplibregl-map {
+  background: var(--map-bg);
+}
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  font-size: 10px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  color: var(--muted);
+}
+.dark .maplibregl-ctrl-attrib.maplibregl-compact {
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  color: var(--muted);
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--blue);
+}
+.maplibregl-ctrl-attrib-button {
+  filter: none;
+}
+
+/* Map markers */
+.jnl-vehicle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  min-width: 26px;
+  padding: 0 5px;
+  border-radius: 7px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(16, 18, 38, 0.3);
+  color: #fff;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    outline-color 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+.dark .jnl-vehicle {
+  border-color: var(--map-casing);
+}
+.jnl-vehicle[data-mode="mrt"],
+.jnl-vehicle[data-mode="lrt"],
+.jnl-vehicle[data-mode="monorail"],
+.jnl-vehicle[data-mode="ktm"],
+.jnl-vehicle[data-mode="erl"] {
+  border-radius: 999px;
+  min-width: 30px;
+  height: 24px;
+}
+.jnl-vehicle.is-stale {
+  opacity: 0.5;
+  border-style: dashed;
+  min-width: 10px;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  font-size: 0;
+  border-width: 1.5px;
+  border-radius: 999px;
+}
+.jnl-vehicle.is-compact {
+  min-width: 11px;
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  font-size: 0;
+  border-width: 2px;
+  border-radius: 999px;
+  box-shadow: 0 1px 5px rgba(16, 18, 38, 0.42);
+}
+.jnl-vehicle.is-selected {
+  outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent);
+  outline-offset: 1px;
+  transform: scale(1.08);
+  z-index: 2;
+}
+.jnl-user {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+.jnl-user-halo {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
+}
+.jnl-user-halo.is-wide {
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
+}
+.jnl-user-dot {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--brand);
+  border: 2.5px solid #fff;
+  box-shadow: 0 1px 6px rgba(16, 18, 38, 0.45);
+  color: var(--brand);
+}
+.dark .jnl-user-dot {
+  border-color: var(--surface);
+}
+
+/* Map popups */
+.jnl-popup .maplibregl-popup-content {
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  box-shadow: 0 8px 24px rgba(16, 18, 38, 0.18);
+}
+.jnl-popup .maplibregl-popup-tip {
+  border-top-color: var(--surface);
+  border-bottom-color: var(--surface);
+}
+.jnl-popup-note {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+/* ————— Motion ————— */
+@keyframes jnl-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes jnl-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes jnl-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes jnl-sheet {
+  from {
+    transform: translateY(24px);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes jnl-shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+@keyframes jnl-page {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: jnl-fade-up 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.animate-fade {
+  animation: jnl-fade 200ms ease both;
+}
+.animate-sheet {
+  animation: jnl-sheet 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.animate-page {
+  animation: jnl-page 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.live-dot {
+  position: relative;
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: jnl-pulse 2.2s ease-out infinite;
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-3) 25%,
+    color-mix(in srgb, var(--surface-3) 55%, var(--surface)) 50%,
+    var(--surface-3) 75%
+  );
+  background-size: 200% 100%;
+  animation: jnl-shimmer 1.6s linear infinite;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Map station labels */
+.jnl-map-label {
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow:
+    0 1px 2px var(--surface),
+    0 0 4px var(--surface),
+    0 0 8px var(--surface);
+}

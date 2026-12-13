@@ -1,0 +1,27 @@
+{
+  "name": "JomNaikLive — Malaysian transit, live",
+  "short_name": "JomNaikLive",
+  "description": "Live bus and rail tracking, nearby stops and journey planning across the Klang Valley.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F9F8",
+  "theme_color": "#142B3B",
+  "lang": "en-MY",
+  "categories": ["travel", "navigation", "utilities"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
