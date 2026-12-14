@@ -35,9 +35,13 @@ Move smarter. Move together. A map-first Malaysian public transport app built on
 | Continuous ingestion worker | `npm run ingest:worker` | — |
 | Edge API proxy (Worker) | `npm run worker:dev` | 8788 |
 
-The Vite dev server proxies `/api` to the planner. For a production build, host the planner at the
-same origin (or set `VITE_PLANNER_URL`) and run the built `dist/` behind a static server that forwards
-`/api` to the planner.
+The Vite dev server proxies `/api` to the planner. In production the same Express app is served as a
+Vercel function at `api/index.ts`: `vercel.json` rewrites every `/api/*` path there and restores the
+original path, so the deployed site answers `/api/health`, `/api/transit/malaysia/*` and
+`/api/journeys` at its own origin with no `VITE_PLANNER_URL` needed. The planner's cold start loads
+the whole-country timetable (about two minutes); the function is configured with a 300 s budget, and
+later searches on the same instance take a few seconds. To point the frontend at a separate planner
+instead, set `VITE_PLANNER_URL` at build time.
 
 ### Environment
 
@@ -71,7 +75,10 @@ The worker:
 - records every success, skip, and failure in `ingestion_runs` and `feed_status`;
 - never deletes published data when a feed fails: promotion is atomic and rolls back.
 
-See `deploy/` for systemd templates.
+See `deploy/` for systemd templates. On Vercel nothing runs the scheduler, so
+`.github/workflows/ingest-realtime.yml` runs one realtime pass every five minutes on GitHub's
+scheduler, using the `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` repository secrets. Without it,
+`feed_status.last_success` ages past ten minutes and the sidebar reports stale feeds.
 
 ## Planner notes
 
