@@ -1,0 +1,18 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "jomnaiklive",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "vars": {
+    // Origin of the Express planner service. Override per environment with
+    // `wrangler deploy --var PLANNER_ORIGIN:https://planner.example.com`.
+    "PLANNER_ORIGIN": "",
+    "CACHE_ENABLED": "1"
+  },
+  // Re-enable the R2 response cache once R2 is active on the account:
+  //   1. Cloudflare dashboard -> R2 -> Enable R2 (one-time, needs a payment method)
+  //   2. npx wrangler r2 bucket create jomnaik-api-cache
+  //   3. restore this line and redeploy:  "r2_buckets": [{ "binding": "API_CACHE", "bucket_name": "jomnaik-api-cache" }]
+  "r2_buckets": []
+}
