@@ -13,3 +13,5 @@ supabase/.branches
 *.db-wal
 *.db-shm
 .DS_Store
+.vercel
+.env*

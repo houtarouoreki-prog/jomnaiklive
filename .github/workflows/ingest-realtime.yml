@@ -1,0 +1,35 @@
+name: ingest-realtime
+
+# The live map and the "official feeds live" counters read Supabase rows that
+# only exist while the realtime ingest is running. Nothing serves that on
+# Vercel, so GitHub's scheduler runs one round of the official GTFS Realtime
+# feeds every five minutes.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ingest-realtime
+  cancel-in-progress: false
+
+jobs:
+  realtime:
+    runs-on: ubuntu-latest
+    # A full round polls 14 feeds at the official 4-per-minute limit.
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Ingest GTFS Realtime
+        run: npm run ingest:realtime
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
